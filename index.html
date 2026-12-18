@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groom of the Stool</title>
+<meta name="claude:search" content="Landing page for Groom of the Stool, a Tudor-themed phone app where you photograph your stool and an in-character royal attendant judges it and keeps a log. Laid out like a printed broadside on rag paper, with black and vermilion woodcut illustrations of a king on his close stool, the Groom inspecting a chamber pot, a herald, a scribe, a physician and a queue at the privy door. Includes the seven Bristol stool types renamed as humours and a waitlist sign-up.">
+<meta name="description" content="A stool-tracking app with a Tudor courtier inside. Snap a photo and thy Groom inspects it, judges it in character, and keeps the ledger of thy bowels. Join the waitlist.">
+<meta name="theme-color" content="#efe4cf">
+<link rel="canonical" href="https://ramsey-m.github.io/groom-of-the-stool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Groom of the Stool">
+<meta property="og:title" content="Groom of the Stool">
+<meta property="og:description" content="Every king had one. Now, so dost thou. Snap a photo and thy Groom judges it in character. Join the waitlist.">
+<meta property="og:url" content="https://ramsey-m.github.io/groom-of-the-stool/">
+<meta property="og:image" content="https://ramsey-m.github.io/groom-of-the-stool/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Groom of the Stool, in blackletter, beside a woodcut of a Tudor king on his close stool with his Groom kneeling beside him.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap">
+<link rel="preconnect" href="https://fjbmkddhgqmvjabntdmr.supabase.co">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="art/hero.webp">
+<style>
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .kicker{display:flex;align-items:center;gap:12px;color:var(--soft)}
+.hero h1{font-family:var(--black);font-size:clamp(64px,8.6vw,124px);line-height:.92;margin-top:14px;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--red)}
+.hero .tag{font:italic clamp(24px,2.4vw,32px)/1.2 var(--fell);margin-top:22px}
+.hero .sub{font-size:clamp(18px,1.5vw,20px);color:var(--soft);max-width:28em;margin-top:14px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}
+.hero figure{margin:0;position:relative}
+
+/* history */
+.office .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.office h2{margin-top:10px}
+.office .cols{columns:2 16em;column-gap:40px;column-rule:1px solid rgb(28 23 18/.35)}
+.office .cols p{margin-bottom:14px}
+.office .cols p:first-child::first-letter{font:400 92px/.78 var(--black);float:left;padding:8px 10px 0 0;color:var(--red)}
+.office .side{display:grid;gap:18px}
+.office blockquote{margin:0;font:italic clamp(26px,2.6vw,34px)/1.25 var(--fell);border-left:3px solid var(--red);padding-left:22px}
+
+/* how */
+.how .head{text-align:center;max-width:24em;margin-inline:auto}
+.how .head p{color:var(--soft);margin-top:12px}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+.trip article{padding:28px clamp(14px,2.4vw,34px) 34px;text-align:center}
+.trip article+article{border-left:1px solid var(--ink)}
+.trip img{max-width:300px;margin:0 auto 6px}
+.trip h3{font-family:var(--black);font-size:44px;color:var(--red)}
+.trip p{margin:10px auto 0;max-width:22em;color:var(--soft)}
+
+/* verdict / phone */
+.verdict .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.verdict h2{margin-bottom:18px}
+.verdict .lead{color:var(--soft);max-width:30em}
+.voices{margin-top:30px;display:grid;gap:18px}
+.voices p{font:italic 22px/1.35 var(--fell);padding-left:38px;position:relative}
+.voices p::before{content:"\2766";position:absolute;left:0;top:0;color:var(--red);font-style:normal}
+.stage{display:grid;place-items:center}
+.phone{width:min(330px,100%);aspect-ratio:330/670;background:#1c1712;border-radius:50px;padding:11px;box-shadow:16px 18px 0 -4px rgb(28 23 18/.18);position:relative;transform:rotate(-2deg)}
+.phone::before{content:"";position:absolute;top:21px;left:50%;width:96px;height:26px;margin-left:-48px;background:#1c1712;border-radius:20px;z-index:2}
+.screen{height:100%;border-radius:40px;background:#f3ead8;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:58px 20px 20px;font-size:15px;line-height:1.4}
+.screen .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:8px}
+.screen .top b{font:400 26px/1 var(--black)}
+.screen .top span{font-size:13px;color:var(--soft)}
+.groom{display:flex;gap:12px;align-items:center}
+.groom .av{width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);background:#fff url(art/inspect.webp) 50% 18%/170% no-repeat;flex:none}
+.groom small{display:block;color:var(--soft);font-size:13px}
+.groom strong{font:400 19px/1.1 var(--fell)}
+.screen h4{margin:4px 0 0;font:400 30px/1 var(--black);color:var(--red)}
+.screen .type{font-size:13px;color:var(--soft)}
+.screen .say{font:italic 17px/1.35 var(--fell)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--ink);padding:3px 9px;font-size:13px}
+.seal{align-self:flex-end;margin-top:auto;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dc5a3a,var(--red) 55%,#8a2a14);display:grid;place-items:center;color:#fbe6dc;font:34px/1 var(--black);transform:rotate(-12deg);box-shadow:0 4px 10px rgb(120 30 10/.3);animation:stamp .7s .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(1.8) rotate(-30deg);opacity:0}}
+.screen .summon{background:var(--ink);color:#f3ead8;height:46px;display:grid;place-items:center;font:400 18px/1 var(--fell);border-radius:999px}
+
+/* humours: red-printed sheet */
+.humours{background:var(--red);color:#fff4e6;position:relative}
+.humours .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.humours .head p{max-width:34em;margin-top:12px;color:#ffe6d6}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border:2px solid #fff4e6;background:transparent;color:#fff4e6;font:26px/1 var(--fell);cursor:pointer}
+.arrows button:hover{background:rgb(255 244 230/.12)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:4px 4px 18px;scrollbar-color:#fff4e6 transparent}
+.card{flex:0 0 min(290px,80vw);scroll-snap-align:start;background:var(--paper);color:var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.card .n{font-family:"IM Fell English SC",var(--fell);color:var(--soft);font-size:17px}
+.card h3{font-family:var(--black);font-size:34px;color:var(--ink)}
+.card.best h3{color:var(--red)}
+.card .d{font-size:16px;color:var(--soft)}
+.card q{font:italic 19px/1.35 var(--fell);quotes:"\201C" "\201D";flex:1}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.scale b{height:10px;border:1px solid var(--ink)}
+.scale b.on{background:var(--red)}
+.card.best .scale b.on{background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+
+/* ledger */
+.ledger .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ledger h2{margin-bottom:16px}
+.ledger .lead{color:var(--soft);max-width:32em}
+.book{margin-top:30px;border:2px solid var(--ink);padding:clamp(18px,3vw,30px);background:rgb(255 250 240/.35)}
+.book .bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px double var(--ink);padding-bottom:10px}
+.book .bh b{font:400 30px/1 var(--black)}
+.book .bh span{font-size:15px;color:var(--soft);font-style:italic}
+.week{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:6px;margin-top:20px}
+.week .y{font-size:14px;color:var(--soft);display:grid;grid-template-rows:repeat(7,26px);align-items:center;text-align:right;padding-right:6px}
+.day{display:grid;grid-template-rows:repeat(7,26px) auto;position:relative}
+.day .zone{position:absolute;left:0;right:0;top:52px;height:52px;background:repeating-linear-gradient(135deg,rgb(28 23 18/.16) 0 1px,transparent 1px 6px)}
+.day .dot{position:relative;align-self:center;justify-self:center;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+.day .dot.off{background:var(--red)}
+.day small{grid-row:8;text-align:center;font-size:14px;color:var(--soft);padding-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:15px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:16px;height:16px;display:inline-block;background:repeating-linear-gradient(135deg,rgb(28 23 18/.35) 0 1px,transparent 1px 5px);border:1px solid var(--soft)}
+.key i.r{border-radius:50%;background:var(--red);border:0}
+.mini{font-size:14px;color:var(--soft);font-style:italic;margin-top:10px}
+
+/* oath */
+.oath .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.oath article{border-top:3px double var(--ink);padding-top:22px}
+.oath article.warn{border-color:var(--red)}
+.oath h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.oath article.warn h3{color:var(--redink)}
+.oath p{color:var(--soft)}
+.oath p strong{color:var(--ink);font-weight:600}
+
+/* waitlist */
+.join{text-align:center;padding-bottom:clamp(40px,5vw,64px)}
+.join figure{margin:0 auto;max-width:980px}
+.join h2{font-family:var(--black);font-size:clamp(48px,6.4vw,88px);margin-top:8px}
+.join p.s{color:var(--soft);margin:14px auto 0;max-width:30em}
+form{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:end;margin:34px auto 0;max-width:600px;text-align:left}
+.field{flex:1 1 280px;display:grid;gap:8px}
+label{font:400 18px/1 var(--fell)}
+input{height:52px;border:2px solid var(--ink);background:#f7f0e2;color:var(--ink);font:17px "EB Garamond",Georgia,serif;padding:0 16px;border-radius:0}
+input::placeholder{color:#7a6c5b}
+form .btn{height:52px}
+.msg{min-height:28px;margin-top:18px;font:italic 20px/1.3 var(--fell)}
+.msg.err{color:var(--redink)}
+.fine{font-size:15px;color:var(--soft);margin:14px auto 0;max-width:34em}
+.fine a{text-underline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+  .d2{animation-delay:.12s}.d3{animation-delay:.24s}.d4{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}}
+
+/* narrow */
+@media (max-width:960px){
+  .hero .wrap,.office .wrap,.verdict .wrap,.ledger .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero figure{order:-1}
+  .oath .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .oath figure{grid-column:1/-1;max-width:260px;margin-inline:auto}
+  .ledger figure{order:-1}
+}
+@media (max-width:720px){
+  .trip{grid-template-columns:minmax(0,1fr)}
+  .trip article+article{border-left:0;border-top:1px solid var(--ink)}
+  .trip img{max-width:240px}
+  .oath .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .week{gap:3px}
+  .day .dot{width:14px;height:14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Groom of the Stool</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#office">The office</a>
+      <a href="#how">How it works</a>
+      <a href="#humours">The humours</a>
+      <a href="#ledger">The ledger</a>
+    </nav>
+    <a class="btn red" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero band">
+    <div class="wrap">
+      <div>
+        <p class="kicker sc rise"><span class="fleuron">&#10086;</span> A royal office, revived</p>
+        <h1 class="rise d2">Groom of <span>the Stool</span></h1>
+        <p class="tag rise d3">Every king had one. Now, so dost thou.</p>
+        <p class="sub rise d3">Snap a photo of thy royal deposit. Thy Groom inspects it, judges it, and keeps the ledger of thy bowels.</p>
+        <div class="ctas rise d4">
+          <a class="btn red" href="#waitlist">Join the waitlist</a>
+          <a class="btn plain" href="#how">How it works</a>
+        </div>
+      </div>
+      <figure>
+        <img class="art" src="art/hero.webp" width="1536" height="1024" alt="Woodcut of a crowned Tudor king seated on a studded velvet close stool while his Groom of the Stool kneels beside him with a towel and basin, under a sun with a face and red stars.">
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="office band" id="office">
+    <div class="wrap">
+      <div class="side">
+        <p class="sc" style="color:var(--soft)">Of the office</p>
+        <h2>The worst job in England was one of the best</h2>
+        <blockquote>The man who knew the king's bowels had the king's ear.</blockquote>
+      </div>
+      <div class="cols">
+        <p>The Groom of the Stool was a real post at the Tudor court. He attended the king at his close stool, a padded and velvet-covered box, and stood closer to the royal person than any lord in the land.</p>
+        <p>That closeness made him powerful. He kept the privy chamber, its secrets and often its purse. Sir William Compton held the post under Henry VIII and grew rich and influential on it.</p>
+        <p>We think everyone deserves that level of attention. Thy Groom is less discreet with his opinions, but every bit as loyal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how band" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="fleuron">&#10086;</span>
+        <h2>From privy to proclamation</h2>
+        <p>Three moments, about as long as washing thy hands.</p>
+      </div>
+      <div class="trip">
+        <article>
+          <img class="art" src="art/present.webp" width="1024" height="1024" alt="Woodcut of a kneeling courtier presenting a lidded chamber pot on a tasselled cushion." loading="lazy">
+          <h3>Present</h3>
+          <p>Before thou flushest, take one photo. The Groom asks for nothing more.</p>
+        </article>
+        <article>
+          <img class="art" src="art/inspect.webp" width="1024" height="1024" alt="Woodcut of the Groom holding a magnifying lens and candle, scowling into a chamber pot." loading="lazy">
+          <h3>Inspect</h3>
+          <p>He studies shape, colour and consistency, and places it on the seven-type Bristol scale.</p>
+        </article>
+        <article>
+          <img class="art" src="art/proclaim.webp" width="1024" height="1024" alt="Woodcut of a herald blowing a long trumpet hung with a red banner while unrolling a scroll." loading="lazy">
+          <h3>Proclaim</h3>
+          <p>Receive thy verdict in his own voice, with plain advice on water and fibre.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="verdict band" style="padding-top:0">
+    <div class="wrap">
+      <div class="stage">
+        <div class="phone" role="img" aria-label="The app's verdict screen: the Groom's portrait, the result The Royal Serpent, his comment and a red wax seal.">
+          <div class="screen">
+            <div class="top"><b>The Verdict</b><span>Morn, 7:42</span></div>
+            <div class="groom"><span class="av"></span><div><small>Thy Groom saith</small><strong>A most noble specimen, Sire.</strong></div></div>
+            <div><span class="type">Bristol type 4, the ideal</span><h4>The Royal Serpent</h4></div>
+            <p class="say">"Smooth of flank and whole of form. The kitchens have served thee well. Keep to thy greens."</p>
+            <div class="chips"><span>Water: plenty</span><span>Fibre: generous</span><span>Streak: 5 days</span></div>
+            <div class="seal">G</div>
+            <div class="summon">Summon the Groom</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>He speaks his mind</h2>
+        <p class="lead">Every verdict comes in character: a courtier's flattery when all is well, a worried frown when it is not, and honest advice either way.</p>
+        <div class="voices">
+          <p>"Hard as siege-shot and as hard won. Drink, Sire, and eat a pear."</p>
+          <p>"Something at the feast disagreed with thee. Rest, and water."</p>
+          <p>"Near to greatness. A cup more water and it is fit for a king."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="humours band" id="humours">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>The seven humours of the privy</h2>
+          <p>The Bristol stool scale is what real physicians use. Thy Groom gives each type a name worthy of the court.</p>
+        </div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Previous type">&larr;</button>
+          <button type="button" id="next" aria-label="Next type">&rarr;</button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="The seven stool types"></div>
+    </div>
+  </section>
+
+  <section class="ledger band" id="ledger">
+    <div class="wrap">
+      <div>
+        <h2>The royal ledger remembers</h2>
+        <p class="lead">Novelty fades; patterns matter. Each verdict is written down, so thou and thy physician can see how the week truly went, and a change in habit stands out early.</p>
+        <div class="book">
+          <div class="bh"><b>This week</b><span>Bristol type by day</span></div>
+          <div class="week" id="week">
+            <div class="y"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+          </div>
+          <div class="key"><span><i></i>Ideal range, types 3 and 4</span><span><i class="r"></i>Outside the ideal</span></div>
+          <p class="mini">Sample week</p>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img class="art" src="art/scribe.webp" width="1536" height="1024" alt="Woodcut of a monk scribe writing with a quill in a huge ledger by candlelight, a stack of ledgers and an owl beside him." loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="oath band">
+    <div class="wrap">
+      <figure style="margin:0">
+        <img class="art" src="art/physician.webp" width="1024" height="1536" alt="Woodcut of a physician in a red robe holding a glass flask up to the light with a doubtful look." loading="lazy">
+      </figure>
+      <article>
+        <h3>Sworn to secrecy</h3>
+        <p>What happens in the privy stays in the privy. Thy photos and ledger belong to thee, and thou mayst strike any entry from the record whenever thou wilt.</p>
+      </article>
+      <article class="warn">
+        <h3>The Groom is no physician</h3>
+        <p>He is good company, not a diagnosis. <strong>See a real doctor</strong> if thou seest blood or black stool, hast pain or sudden weight loss, or a change in habit lasts more than a couple of weeks.</p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="join band" id="waitlist">
+    <div class="wrap">
+      <figure>
+        <img class="art" src="art/queue.webp" width="1536" height="1024" alt="Woodcut of a queue of courtiers, a knight, a lady in a tall hat, a jester and a bishop, waiting at a small privy door topped with a crown." loading="lazy">
+      </figure>
+      <h2>Take thy place in line</h2>
+      <p class="s">Groom of the Stool is coming to iPhone and Android. Join the waitlist and be first through the privy door.</p>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="email">Thy email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="henry@tudor.example" required>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn red" type="submit" id="submit">Join the waitlist</button>
+      </form>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="fine">We shall write only to tell thee of the launch, and thou mayst leave the list at any time. See the <a href="privacy.html">privacy notice</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top">Groom of the Stool</a>
+    <span>For amusement and habit-keeping. Not medical advice.</span>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:raralalaland@gmail.com">Contact</a>
+    </nav>
+    <span>&copy; 2026 Purple Circus LLC</span>
+  </div>
+</footer>
+
+<script>
+{
+  const types = [
+    {n:1, t:"Cannon Shot", d:"Separate hard lumps", q:"Hard as siege-shot and as hard won. Drink, Sire, and eat a pear."},
+    {n:2, t:"The Cobbled Road", d:"Lumpy and sausage-shaped", q:"Lumpen and laboured. More greens at the table, I beg thee."},
+    {n:3, t:"The Cracked Loaf", d:"Sausage-shaped with cracks", q:"Near to greatness. A cup more water and it is fit for a king."},
+    {n:4, t:"The Royal Serpent", d:"Smooth, soft and whole", q:"Smooth of flank and whole of form. The physicians would weep.", best:1},
+    {n:5, t:"Scattered Alms", d:"Soft blobs with clear edges", q:"Soft and given out in pieces. Mind thy fibre, Sire."},
+    {n:6, t:"The Bog", d:"Mushy with ragged edges", q:"Something at the feast disagreed with thee. Rest and water."},
+    {n:7, t:"The Deluge", d:"Entirely liquid", q:"Water entire. Drink and rest, and if it persists, send for a physician."}
+  ];
+  const rail = document.getElementById("rail");
+  rail.innerHTML = types.map(x => `
+    <article class="card${x.best ? " best" : ""}">
+      <span class="n">Bristol type ${x.n}${x.best ? ", the ideal" : ""}</span>
+      <h3>${x.t}</h3>
+      <span class="d">${x.d}</span>
+      <q>${x.q}</q>
+      <div class="scale" aria-hidden="true">${types.map(y => `<b class="${y.n === x.n ? "on" : ""}"></b>`).join("")}</div>
+      <div class="ends" aria-hidden="true"><span>Hard</span><span>Liquid</span></div>
+    </article>`).join("");
+
+  const step = dir => {
+    const card = rail.querySelector(".card");
+    rail.scrollBy({left: dir * (card.offsetWidth + 18), behavior: "smooth"});
+  };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  rail.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  const week = [["Mon",4],["Tue",4],["Wed",3],["Thu",5],["Fri",4],["Sat",2],["Sun",4]];
+  document.getElementById("week").insertAdjacentHTML("beforeend", week.map(([d, v]) => `
+    <div class="day" aria-label="${d}: type ${v}">
+      <span class="zone"></span>
+      <span class="dot${v < 3 || v > 4 ? " off" : ""}" style="grid-row:${v}"></span>
+      <small>${d}</small>
+    </div>`).join(""));
+
+  // Waitlist: rows go to the groom_waitlist table in Supabase. The publishable key is
+  // meant to be public; the table only lets visitors add a row, never read one back.
+  const API = "https://fjbmkddhgqmvjabntdmr.supabase.co/rest/v1/groom_waitlist";
+  const KEY = "sb_publishable_WLXqR4jc9MRAMZm3A3RL5w_YAXdCWRJ";
+  const source = (new URLSearchParams(location.search).get("utm_source") || "landing")
+    .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "landing";
+
+  const form = document.getElementById("form");
+  const msg = document.getElementById("msg");
+  const email = document.getElementById("email");
+  const trap = document.getElementById("website");
+  const submit = document.getElementById("submit");
+  const say = (text, err) => { msg.className = err ? "msg err" : "msg ok"; msg.textContent = text; };
+  let busy = false;
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (busy) return;
+    const v = email.value.trim().toLowerCase();
+    if (v.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      say("That address will not reach the palace. Try again.", true);
+      email.setAttribute("aria-invalid", "true");
+      email.focus();
+      return;
+    }
+    email.removeAttribute("aria-invalid");
+    if (trap.value) { say("Thy name is entered in the ledger. We shall send word."); form.reset(); return; }
+
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = "Sending word";
+    say("");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(API, {
+        method: "POST",
+        headers: {apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal"},
+        body: JSON.stringify({email: v, source}),
+        signal: ctrl.signal
+      });
+      if (r.ok) { say("Thy name is entered in the ledger. We shall send word."); form.reset(); }
+      else if (r.status === 409) { say("Thou art already in the ledger. We shall send word."); form.reset(); }
+      else say("The messenger was turned back at the gate. Try again in a moment.", true);
+    } catch {
+      say("The messenger was turned back at the gate. Try again in a moment.", true);
+    } finally {
+      clearTimeout(timer);
+      busy = false;
+      submit.disabled = false;
+      submit.textContent = "Join the waitlist";
+    }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

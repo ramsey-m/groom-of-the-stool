@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ramsey-m.github.io/groom-of-the-stool/sitemap.xml
